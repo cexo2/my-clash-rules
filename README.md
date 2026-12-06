@@ -1,5 +1,22 @@
 # my-clash-rules
 
+## 补齐 Antigravity 账号信息接口分流（2026-12-06）
+
+新增精确规则 `DOMAIN,www.googleapis.com` → **AI**，放在远程清单、
+进程兜底和通用 Google 规则之前。Antigravity 使用该域名请求
+`/oauth2/v2/userinfo` 和 `/oauth2/v3/tokeninfo`；此前它会落到
+**节点选择**，可能与已走 AI 的登录、OAuth 和模型接口使用不同节点。
+
+这不是整个 `googleapis.com` 的后缀规则，但其他应用访问
+`www.googleapis.com` 的所有路径也会共同改走 AI。
+不修改代理组、节点选择、DNS、TUN 或 Claude / OpenAI 的原有规则。
+该规则只统一这些接口的策略组，不保证节点可用，也不能保证解决服务端地区资格拒绝。
+
+请更新使用 `Clash/rules-dns-fixed.ini` 的完整转换订阅，确认最终配置出现
+`DOMAIN,www.googleapis.com,AI`，且位于通用 Google 规则之前；
+在 AI 组选择所需节点后重启 Antigravity，再测试模型列表和实际对话。
+若缺少新规则，检查订阅转换服务缓存与本地覆写。本次不刷新本地订阅。
+
 ## Google 登录与 Antigravity 统一到 AI（2026-11-24）
 
 本节取代下方历史记录中 Google 登录走“谷歌账号”、OAuth 走“Claude 专属”的说明。
