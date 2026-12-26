@@ -6,6 +6,3 @@ DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
 # using that executable name. Authentication domain rules must come first.
 PROCESS-NAME,Antigravity.exe
 PROCESS-NAME,language_server.exe
-# macOS fallback. Match the bundled language server by path to avoid other apps.
-PROCESS-NAME,Antigravity
-PROCESS-PATH,/Applications/Antigravity.app/Contents/Resources/bin/language_server
