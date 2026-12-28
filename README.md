@@ -1,5 +1,13 @@
 # my-clash-rules
 
+## TailRemote 连接（2026-12-28）
+
+完整更新 `Clash/rules-dns-fixed.ini` 转换的订阅后，检查生成配置中是否有
+`DOMAIN-SUFFIX,ts.net,DIRECT`。所有 `ts.net` 域名使用 Tailscale DNS
+`100.100.100.100`，并排除 Fake IP。使用此配置的设备需要连接 Tailscale
+才能可靠解析这些域名。原有 IP 网段和其他策略组保持不变。
+Clash Verge 的系统代理例外由客户端单独管理。
+
 ## 补齐 Antigravity 账号信息接口分流（2026-12-06）
 
 新增精确规则 `DOMAIN,www.googleapis.com` → **AI**，放在远程清单、

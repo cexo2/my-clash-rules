@@ -21,9 +21,11 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
+    - "+.ts.net"
     - "*.lan"
     - localhost.ptlogin2.qq.com
   nameserver-policy:
+    "+.ts.net": 100.100.100.100
     # Scoped DoH through the Claude group; other DNS settings stay unchanged.
     "+.anthropic.com":
       - "https://1.1.1.1/dns-query#Claude 专属"
